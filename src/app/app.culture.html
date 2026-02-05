@@ -1,0 +1,34 @@
+<div class="culture-container">
+  <div class="culture-header">
+    <h1>🎨 Agenda Culturel Universitaire</h1>
+    <p>Ne manquez aucun événement sur le campus</p>
+  </div>
+
+  <div class="event-list">
+    <div *ngFor="let ev of evenements" class="event-card">
+      <div class="event-visual">{{ ev.image }}</div>
+      
+      <div class="event-details">
+        <div class="top-row">
+          <span class="type-tag" [attr.data-type]="ev.type">{{ ev.type }}</span>
+          <span class="event-date">{{ ev.date | date:'dd MMM à HH:mm' }}</span>
+        </div>
+        
+        <h3>{{ ev.titre }}</h3>
+        <p class="location">📍 {{ ev.lieu }}</p>
+        
+        <div class="event-footer">
+          <span class="tickets-info" [class.sold-out]="ev.places === 0">
+            {{ ev.places > 0 ? ev.places + ' tickets restants' : 'Complet' }}
+          </span>
+          <button 
+            (click)="reserver(ev)" 
+            [disabled]="ev.places === 0 || ev.estReserve"
+            [class.btn-booked]="ev.estReserve">
+            {{ ev.estReserve ? '🎟️ Ticket réservé' : 'Réserver' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

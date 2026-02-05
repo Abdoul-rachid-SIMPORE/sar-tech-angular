@@ -1,0 +1,36 @@
+<div class="sport-container">
+  <div class="header">
+    <h1>🏆 Sport Universitaire</h1>
+    <p>Inscrivez-vous aux activités disponibles</p>
+  </div>
+
+  <div class="filter-bar">
+    <button (click)="setFiltre('Tous')" [class.active]="filtreActuel === 'Tous'">Tous</button>
+    <button (click)="setFiltre('Collectif')" [class.active]="filtreActuel === 'Collectif'">Collectifs</button>
+    <button (click)="setFiltre('Individuel')" [class.active]="filtreActuel === 'Individuel'">Individuels</button>
+    <button (click)="setFiltre('Combat')" [class.active]="filtreActuel === 'Combat'">Combat</button>
+  </div>
+
+  <div class="sport-grid">
+    <div *ngFor="let s of sportsFiltres" class="sport-card" [class.is-member]="s.estInscrit">
+      <div class="sport-icon">{{ s.image }}</div>
+      <div class="sport-info">
+        <span class="category-badge">{{ s.categorie }}</span>
+        <h3>{{ s.nom }}</h3>
+        <p>{{ s.description }}</p>
+        
+        <div class="card-bottom">
+          <span class="places" [class.danger]="s.placesRestantes < 5">
+            {{ s.placesRestantes }} places libres
+          </span>
+          <button 
+            (click)="sInscrire(s)" 
+            [disabled]="s.placesRestantes === 0 || s.estInscrit"
+            [class.success]="s.estInscrit">
+            {{ s.estInscrit ? '✅ Inscrit' : 'Rejoindre' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

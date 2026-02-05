@@ -1,0 +1,86 @@
+<div class="container">
+  <div class="progress-container">
+    <p [style.color]="univService.getPanier().length === 8 ? '#27ae60' : '#d35400'">
+      <strong>📊 Progression : {{ univService.getPanier().length }} / 8 filières sélectionnées</strong>
+    </p>
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="(univService.getPanier().length / 8) * 100"></div>
+    </div>
+  </div>
+
+  <div *ngIf="!isSubmitted" class="card">
+    <h2 class="title pub">🏛️ Formulaire d'Orientation</h2>
+    
+    <form [formGroup]="dossierForm" (ngSubmit)="onSubmit()">
+      
+      <div class="field">
+        <label>Choisir l'Institution</label>
+        <select formControlName="univ">
+          <option value="">-- Sélectionner une université --</option>
+          <option *ngFor="let u of universites" [value]="u.id">{{ u.nom }}</option>
+        </select>
+      </div>
+
+      <div class="field" *ngIf="filieresDisponibles.length > 0">
+        <label>Choisir la filière (Max 2 par institution)</label>
+        <div class="row">
+          <select formControlName="filiereChoisie">
+            <option value="">-- Sélectionner une filière --</option>
+            <option *ngFor="let f of filieresDisponibles" [value]="f">
+              {{ f }}
+            </option>
+          </select>
+          <button type="button" class="btn-add" (click)="ajouterFiliere()" 
+                  [disabled]="univService.getPanier().length >= 8">+</button>
+        </div>
+      </div>
+
+      <div class="selection-box" *ngIf="univService.getPanier().length > 0">
+        <h4 class="selection-title">📋 Récapitulatif de vos vœux</h4>
+        
+        <div class="choices-list">
+          <div class="choice-item" *ngFor="let choix of univService.getPanier(); let i = index">
+            <div class="choice-info">
+              <span class="choice-index">{{ i + 1 }}</span>
+              <div class="text-group">
+                <small class="univ-name">{{ choix.univNom }}</small>
+                <p class="filiere-name">{{ choix.filiere }}</p>
+              </div>
+            </div>
+            <button type="button" class="remove-btn" (click)="retirer(i)" title="Supprimer ce vœu">×</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-main pub" [disabled]="univService.getPanier().length !== 8">
+        Envoyer mon dossier ({{ univService.getPanier().length }}/8)
+      </button>
+      
+      <p *ngIf="univService.getPanier().length < 8" class="info-text">
+        ⚠️ Vous devez obligatoirement sélectionner 8 filières pour pouvoir soumettre.
+      </p>
+    </form>
+  </div>
+
+  <div *ngIf="isSubmitted" class="card recap" id="printSection">
+    <div class="status-badge pending">Statut : {{ statusDossier }}</div>
+    <h3>Récépissé de Dépôt National</h3>
+    <hr>
+    <p><strong>Candidat :</strong> Abdoul Rachid SIMPORE</p>
+    
+    <div class="final-summary">
+      <p><strong>Vos 8 choix enregistrés :</strong></p>
+      <ul class="summary-list">
+        <li *ngFor="let c of univService.getPanier(); let i = index">
+          <strong>{{ i + 1 }}.</strong> {{ c.univNom }} — <em>{{ c.filiere }}</em>
+        </li>
+      </ul>
+    </div>
+
+    <p><strong>Date de dépôt :</strong> {{ dateSoumission | date:'dd/MM/yyyy à HH:mm' }}</p>
+    
+    <div class="no-print">
+      <button class="btn-main pub" (click)="imprimer()">📥 Télécharger mon reçu (PDF)</button>
+    </div>
+  </div>
+</div>

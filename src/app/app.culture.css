@@ -1,0 +1,122 @@
+.culture-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.culture-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.culture-header h1 {
+  color: #5d4037;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+/* Grille de cartes */
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.event-card {
+  display: flex;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  overflow: hidden;
+  border-left: 5px solid #d4a373;
+  transition: transform 0.2s;
+}
+
+.event-card:hover {
+  transform: scale(1.01);
+}
+
+.event-visual {
+  background: #fefae0;
+  font-size: 3.5rem;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+}
+
+.event-details {
+  padding: 20px;
+  flex-grow: 1;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.type-tag {
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 4px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+/* Couleurs selon le type d'événement */
+[data-type="Théâtre"] { background: #faedcd; color: #bc6c25; }
+[data-type="Musique"] { background: #d4a373; color: white; }
+[data-type="Conférence"] { background: #ccd5ae; color: #5b6343; }
+[data-type="Cinéma"] { background: #e9edc9; color: #333; }
+
+.event-date {
+  font-size: 0.85rem;
+  color: #888;
+  font-weight: 600;
+}
+
+h3 {
+  margin: 5px 0;
+  color: #333;
+  font-size: 1.4rem;
+}
+
+.location {
+  color: #666;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.event-footer {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tickets-info {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #27ae60;
+}
+
+.tickets-info.sold-out { color: #e74c3c; }
+
+button {
+  background: #5d4037;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button.btn-booked {
+  background: #ccd5ae;
+  color: #5b6343;
+}
+
+button:disabled { cursor: not-allowed; opacity: 0.7; }

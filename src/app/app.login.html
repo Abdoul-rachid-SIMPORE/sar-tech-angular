@@ -1,0 +1,47 @@
+<section class="auth-container">
+  <div class="auth-card">
+    <h1>{{ isLoginMode ? 'Connexion' : 'Bienvenue' }}</h1>
+    <p>{{ isLoginMode ? 'Entrez vos identifiants' : 'Veuillez remplir le formulaire' }}</p>
+
+    <form [formGroup]="authForm" (ngSubmit)="onSubmit()" class="auth-form">
+      
+      <ng-container *ngIf="!isLoginMode">
+        <div class="input-group">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" formControlName="nom" placeholder="Votre nom">
+        </div>
+
+        <div class="input-group">
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" formControlName="prenom" placeholder="Votre prénom">
+        </div>
+      </ng-container>
+
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" formControlName="email" placeholder="Exemple@gmail.com">
+      </div>
+
+      <div class="input-group">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" formControlName="password" placeholder="******">
+      </div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="authForm.invalid" class="btn-primary">
+          {{ isLoginMode ? 'Se connecter' : 'Créer un compte' }}
+        </button>
+      </div>
+
+      <div class="secondary-actions">
+        <button type="button" (click)="toggleMode()" class="btn-link">
+          {{ isLoginMode ? "Je n'ai pas de compte" : "J'ai déjà un compte" }}
+        </button>
+        
+        <button *ngIf="isLoginMode" type="button" (click)="onForgotPassword()" class="btn-link">
+          Mot de passe oublié ?
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

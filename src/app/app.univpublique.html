@@ -1,0 +1,34 @@
+<div class="univ-container">
+  <div class="header">
+    <h1>🏛️ Universités Publiques du Burkina</h1>
+    <p>Consultez les offres de formation de nos institutions nationales.</p>
+  </div>
+
+  <div class="univ-grid">
+    <div *ngFor="let u of listeUniversites" class="univ-card" (click)="voirDetails(u)">
+      <div class="card-icon">🏛️</div>
+      <div class="card-info">
+        <h3>{{ u.nom }}</h3>
+        <span class="filiere-count">{{ u.filieres.length }} Filières disponibles</span>
+      </div>
+      <button class="btn-explore">Découvrir →</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="universiteSelectionnee">
+    <div class="modal-content">
+      <span class="close-btn" (click)="fermerDetails()">×</span>
+      <h2>{{ universiteSelectionnee.nom }}</h2>
+      <hr>
+      <h4>📚 Liste des filières proposées :</h4>
+      <ul class="filiere-list">
+        <li *ngFor="let f of universiteSelectionnee.filieres">
+          <span class="bullet">▹</span> {{ f }}
+        </li>
+      </ul>
+      <p class="info-note">
+        Note : Pour vous orienter dans l'une de ces filières, rendez-vous dans la section <strong>"Dossier Public"</strong>.
+      </p>
+    </div>
+  </div>
+</div>

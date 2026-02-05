@@ -1,0 +1,67 @@
+.dashboard-container { padding: 30px; max-width: 900px; margin: auto; }
+.header { margin-bottom: 30px; }
+.header h2 { color: #2d3436; margin-bottom: 5px; }
+
+.dossier-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+
+.dossier-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border-left: 5px solid #dfe6e9;
+  transition: transform 0.2s;
+}
+.dossier-card:hover { transform: translateY(-5px); }
+
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.type-badge { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; color: white; font-weight: bold; }
+.bg-pub { background: #00b894; }
+.bg-priv { background: #0984e3; }
+.dossier-id { color: #b2bec3; font-size: 0.8rem; }
+
+.card-body h4 { margin: 0; color: #2d3436; }
+.date { font-size: 0.85rem; color: #636e72; margin: 5px 0 15px; }
+
+.filieres-list { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 15px; }
+.filiere-tag { background: #f1f2f6; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; color: #2d3436; }
+
+.card-footer { border-top: 1px solid #f1f2f6; padding-top: 15px; display: flex; justify-content: space-between; align-items: center; }
+.statut-container span { font-size: 0.9rem; color: #636e72; margin-right: 5px; }
+
+.status-warning { color: #f39c12; }
+.status-success { color: #27ae60; }
+.status-danger { color: #e74c3c; }
+
+.btn-detail { background: none; border: 1px solid #0984e3; color: #0984e3; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; }
+.btn-detail:hover { background: #0984e3; color: white; }
+
+
+
+
+
+
+
+.dashboard-container { padding: 20px; font-family: sans-serif; }
+.dossier-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.dossier-card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-left: 5px solid #eee; }
+
+.type-badge { padding: 3px 10px; border-radius: 15px; color: white; font-size: 12px; font-weight: bold; }
+.bg-pub { background: #00b894; }
+.bg-priv { background: #0984e3; }
+
+.status-success { color: #27ae60; }
+.status-warning { color: #f39c12; }
+
+.btn-detail { background: #0984e3; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; }
+
+/* CSS POUR LA LETTRE POPUP */
+.lettre-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 9999;
+}
+.lettre-papier {
+  background: #fff; padding: 40px; width: 80%; max-width: 500px; border-radius: 5px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5); border-top: 8px solid #00b894;
+}
+.btn-fermer { background: #e74c3c; color: white; border: none; padding: 10px; width: 100%; margin-top: 20px; cursor: pointer; border-radius: 5px; }

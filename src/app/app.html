@@ -1,0 +1,43 @@
+<div>
+<!-- <div class="app-container">
+  <header class="top-bar">
+    <div class="search-box">
+      <span>🔍</span>
+      <input 
+        type="text" 
+        placeholder="Rechercher dans Sar-Tech (Bourse, Étudiants, Dossiers...)" 
+        (input)="onSearch($event)"
+      >
+</div>
+  </header> -->
+
+<nav class="sar-navbar">
+  <div class="logo">SAR-TECH</div>
+  <ul class="nav-links">
+    <li><a routerLink="/dossier" routerLinkActive="active">📁 Mes Dossiers</a></li>
+    <li><a routerLink="/dossierpubliqu" routerLinkActive="active">🏛️ Public</a></li>
+    <li><a routerLink="/dossierpriv" routerLinkActive="active">🎓 Privé</a></li>
+  </ul>
+</nav>
+
+<app-navbar></app-navbar>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<main class="content-area">
+    <router-outlet></router-outlet>
+</main>
+
+  <footer class="main-footer">
+    <div class="social-links">
+      <a href="https://facebook.com" target="_blank">Facebook</a>
+      <a href="https://youtube.com" target="_blank">YouTube</a>
+      <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+      <a href="https://wa.me/22658623963" target="_blank" class="whatsapp">WhatsApp</a>
+      <a href="tel:+22657947136" class="phone">Appeler : 57 94 71 36</a>
+    </div>
+    <p>© 2026 - Sar-Tech | Administration des Bourses</p>
+  </footer>
+</div>

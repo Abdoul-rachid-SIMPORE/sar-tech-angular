@@ -1,0 +1,199 @@
+/* --- Conteneur Principal --- */
+.container {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 0 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- Barre de Progression --- */
+.progress-container {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.progress-bar {
+  background: #f0f0f0;
+  height: 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #a29bfe, #6c5ce7);
+  height: 100%;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Carte Principale --- */
+.card {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border-top: 6px solid #8e44ad; /* Violet Privé */
+  display: flex;
+  flex-direction: column;
+}
+
+.title.priv {
+  color: #6c5ce7;
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 1.8rem;
+}
+
+/* --- Champs du Formulaire --- */
+.field {
+  margin-bottom: 22px;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #2d3436;
+}
+
+select, input[type="text"], input[type="file"] {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dfe6e9;
+  border-radius: 10px;
+  font-size: 1rem;
+  background-color: #fcfcfc;
+  transition: border-color 0.3s;
+}
+
+select:focus, input:focus {
+  border-color: #6c5ce7;
+  outline: none;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.row select { flex: 1; }
+
+.btn-add {
+  background: #6c5ce7;
+  color: white;
+  border: none;
+  width: 55px;
+  border-radius: 10px;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-add:hover:not(:disabled) { background: #5849d4; transform: scale(1.05); }
+
+/* --- Liste des Choix (Visualisation) --- */
+.selection-box {
+  background: #f8f9ff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px dashed #a29bfe;
+  margin-bottom: 25px;
+}
+
+.choices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.choice-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+.choice-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.choice-index {
+  background: #6c5ce7;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.univ-name { color: #b2bec3; font-weight: bold; text-transform: uppercase; font-size: 0.75rem; }
+.filiere-name { margin: 0; color: #2d3436; font-weight: 600; }
+
+.remove-btn {
+  background: #ff7675;
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* --- Bouton de Validation --- */
+.btn-main.priv {
+  background: #8e44ad;
+  color: white;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-main:disabled { background: #bdc3c7 !important; cursor: not-allowed; }
+
+/* --- Récépissé et Badge --- */
+.status-badge {
+  align-self: flex-end; /* Remplace float: right */
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.status-badge.pending {
+  background: #fff9db;
+  color: #f0932b;
+  border: 1px solid #ffbe76;
+}
+
+.final-summary {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 5px solid #6c5ce7;
+}
+
+/* --- Impression --- */
+@media print {
+  .no-print, .progress-container, .btn-add, .remove-btn, form {
+    display: none !important;
+  }
+  .card { box-shadow: none; border: none; padding: 0; }
+}

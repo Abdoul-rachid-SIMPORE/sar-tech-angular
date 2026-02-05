@@ -1,0 +1,54 @@
+<div class="list-container">
+  <div class="list-header">
+    <h1>📚 Annuaire National des Universités</h1>
+    <p>Recherchez et comparez les établissements d'enseignement supérieur.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" [(ngModel)]="recherche" placeholder="Rechercher une université...">
+    </div>
+
+    <div class="filter-options">
+      <button (click)="filtreType = 'Tous'" [class.active]="filtreType === 'Tous'">Toutes</button>
+      <button (click)="filtreType = 'Public'" [class.active]="filtreType === 'Public'">Publiques</button>
+      <button (click)="filtreType = 'Privé'" [class.active]="filtreType === 'Privé'">Privées</button>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="univ-table">
+      <thead>
+        <tr>
+          <th>Établissement</th>
+          <th>Type</th>
+          <th>Nombre de Filières</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of universitesFiltrees">
+          <td>
+            <div class="univ-name-cell">
+              <span class="univ-avatar">{{ u.nom.substring(0, 1) }}</span>
+              <strong>{{ u.nom }}</strong>
+            </div>
+          </td>
+          <td>
+            <span class="type-pill" [ngClass]="u.type === 'Public' ? 'pill-pub' : 'pill-priv'">
+              {{ u.type }}
+            </span>
+          </td>
+          <td>{{ u.filieres.length }} filières</td>
+          <td>
+            <button class="btn-info">Détails</button>
+          </td>
+        </tr>
+        <tr *ngIf="universitesFiltrees.length === 0">
+          <td colspan="4" class="no-result">Aucune université ne correspond à votre recherche.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

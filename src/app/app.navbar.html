@@ -1,0 +1,37 @@
+<nav class="navbar" *ngIf="showNavbar">
+  <div class="nav-container">
+    
+    <div class="nav-logo" routerLink="/campus">
+      <span class="logo-icon">🎓</span>
+      <span class="logo-text">SAR-TECH</span>
+    </div>
+
+    <div class="search-container">
+      <div class="search-wrapper">
+        <input type="text" 
+               [(ngModel)]="rechercheGlobale" 
+               (input)="chercher()" 
+               placeholder="Rechercher un service...">
+        <span class="search-icon">🔍</span>
+      </div>
+      
+      <ul class="search-results" *ngIf="resultatsFiltres.length > 0">
+        <li *ngFor="let res of resultatsFiltres" (click)="allerA(res.lien)">
+          {{ res.nom }}
+        </li>
+      </ul>
+    </div>
+
+    <button class="menu-toggle" (click)="toggleMenu()">
+      {{ isMenuOpen ? '✕' : '☰' }}
+    </button>
+
+    <div class="nav-links" [class.open]="isMenuOpen">
+      <a routerLink="/campus" routerLinkActive="active">Accueil</a>
+      <a routerLink="/annuaire" routerLinkActive="active">Annuaire</a>
+      
+      <button class="btn-logout" (click)="logout()">Déconnexion</button>
+    </div>
+
+  </div>
+</nav>

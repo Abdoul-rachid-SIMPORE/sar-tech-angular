@@ -1,0 +1,176 @@
+/* --- Conteneur Principal de la Navbar --- */
+.navbar {
+  position: fixed;   /* Reste bloqué en haut lors du défilement */
+  top: 6.5%;
+  left: 0;
+  width: 100%;       /* Prend toute la largeur de l'écran */
+  height: 50px;      /* Hauteur fixe */
+  background: rgba(255, 255, 255, 0.98); /* Blanc presque opaque */
+  backdrop-filter: blur(10px);           /* Effet de flou derrière */
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 200;      /* Assure que la barre passe au-dessus de tout */
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.nav-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- Logo SAR-TECH --- */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-width: 150px;
+}
+
+.logo-icon { font-size: 1.5rem; }
+
+.logo-text {
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: #2c3e50;
+  letter-spacing: -0.5px;
+}
+
+/* --- Barre de Recherche Centrale --- */
+.search-container {
+  position: relative;
+  flex: 0 1 450px; /* S'adapte mais ne dépasse pas 450px */
+  margin: 0 20px;
+}
+
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  background: #f1f2f6;
+  border-radius: 25px;
+  padding: 8px 18px;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.search-wrapper:focus-within {
+  background: #ffffff;
+  border-color: #3498db;
+  box-shadow: 0 0 8px rgba(52, 152, 219, 0.2);
+}
+
+.search-wrapper input {
+  border: none;
+  background: none;
+  outline: none;
+  width: 100%;
+  font-size: 0.95rem;
+  color: #2f3542;
+}
+
+.search-icon {
+  color: #747d8c;
+  font-size: 1.1rem;
+}
+
+/* --- Liste des Résultats de Recherche --- */
+.search-results {
+  position: absolute;
+  top: 55px;
+  left: 0;
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  list-style: none;
+  padding: 8px 0;
+  margin: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 2001;
+}
+
+.search-results li {
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+
+.search-results li:hover {
+  background: #f1f9ff;
+  color: #3498db;
+}
+
+/* --- Liens de Navigation --- */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #57606f;
+  font-weight: 600;
+  padding: 10px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: #3498db;
+}
+
+/* --- Bouton Déconnexion --- */
+.btn-logout {
+  background: #ff4757;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-logout:hover {
+  background: #ff6b81;
+}
+
+/* --- Menu Burger (Mobile) --- */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #2c3e50;
+}
+
+/* --- Responsive : Mobile --- */
+@media (max-width: 768px) {
+  .logo-text { display: none; } /* Cache le texte pour laisser place à la recherche */
+  .menu-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background: white;
+    padding: 20px;
+    box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}

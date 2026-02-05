@@ -1,0 +1,85 @@
+.univ-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.header { text-align: center; margin-bottom: 40px; }
+.header h1 { color: #2c3e50; font-size: 2.2rem; }
+
+/* Grille */
+.univ-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.univ-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+  border-top: 4px solid #3498db;
+}
+
+.univ-card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0,0,0,0.12); }
+
+.card-icon { font-size: 3rem; margin-bottom: 15px; }
+.card-info h3 { margin: 10px 0; color: #2c3e50; }
+.filiere-count { color: #7f8c8d; font-size: 0.9rem; font-weight: 600; }
+
+.btn-explore {
+  margin-top: 20px;
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px; right: 20px;
+  font-size: 2rem; cursor: pointer; color: #95a5a6;
+}
+
+.filiere-list {
+  list-style: none; padding: 0; margin: 20px 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+
+.filiere-list li {
+  padding: 8px; background: #f8f9fa; border-radius: 5px;
+  font-size: 0.9rem; color: #34495e;
+}
+
+.info-note {
+  font-size: 0.85rem; color: #e67e22; border-top: 1px solid #eee;
+  padding-top: 15px; font-style: italic;
+}

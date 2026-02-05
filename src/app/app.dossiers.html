@@ -1,0 +1,52 @@
+<div class="dashboard-container">
+  <h2>📂 Mes Candidatures</h2>
+
+  <div class="dossier-grid">
+    <div *ngFor="let d of Dossiers" class="dossier-card">
+      <div class="card-header">
+        <span class="type-badge" [ngClass]="d.type === 'Public' ? 'bg-pub' : 'bg-priv'">{{ d.type }}</span>
+        <span class="dossier-id">#{{ d.id }}</span>
+      </div>
+
+      <div class="card-body">
+        <h4>{{ d.institution }}</h4>
+        <p class="date">Déposé le {{ d.date | date:'dd MMM yyyy' }}</p>
+        <div class="filieres-list">
+          <span *ngFor="let f of d.filieres" class="filiere-tag">{{ f }}</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <strong [ngClass]="getStatutClass(d.statut)">{{ d.statut }}</strong>
+        <button class="btn-detail" *ngIf="d.statut === 'Accepté'" (click)="voirLettre(d)">
+          Voir la lettre d'admission
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lettre-overlay" *ngIf="lettreVisible">
+    <div class="lettre-papier">
+      <div class="lettre-header">
+        <h3>SAR-TECH UNIVERSITY SERVICES</h3>
+        <p>Service des Admissions</p>
+      </div>
+      <hr>
+      <div class="lettre-body">
+        <h2 style="text-align: center;">LETTRE D'ADMISSION</h2>
+        <p>Félicitations <strong>Abdoul Rachid SIMPORE</strong>,</p>
+        <p>Nous avons le plaisir de vous confirmer votre admission à l'établissement <strong>{{dossierSelectionne?.institution}}</strong>.</p>
+        <p>Filière : <strong>{{dossierSelectionne?.filieres[0]}}</strong></p>
+        <p>Veuillez vous présenter au service de scolarité pour finaliser votre inscription.</p>
+      </div>
+      <p style="text-align: right; margin-top: 30px;">Fait le {{dateDuJour | date:'dd/MM/yyyy'}}</p>
+      <button class="btn-fermer" (click)="fermerLettre()">Fermer la lettre</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="lettre-actions no-print">
+  <button class="btn-imprimer" (click)="imprimerLettre()">🖨️ Imprimer la lettre</button>
+  <button class="btn-fermer" (click)="fermerLettre()">Fermer</button>
+</div>
