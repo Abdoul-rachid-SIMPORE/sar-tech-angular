@@ -1,58 +1,63 @@
-import { Component } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule, Router, NavigationEnd } from '@angular/router';
-import { FormsModule } from '@angular/forms'; // Important pour la barre de recherche
-import { filter } from 'rxjs/operators';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive],
   templateUrl: './app.navbar.html',
   styleUrls: ['./app.navbar.css']
 })
 export class NavbarComponent {
-  isMenuOpen = false;
-  showNavbar = false;
+  // On reçoit l'état de visibilité depuis App.ts
+  @Input() showNavbar: boolean = false;
+
+  // Variables pour la recherche
   rechercheGlobale: string = '';
-
-  // Simulation de données pour la recherche interne
-  suggestions = [
-    { nom: 'Inscription Public', lien: '/dossierpublique' },
-    { nom: 'Inscription Privé', lien: '/dossierprive' },
-    { nom: 'Football & Sport', lien: '/sport' },
-    { nom: 'Théâtre & Culture', lien: '/culture' },
-    { nom: 'Annuaire Universités', lien: '/annuaire' },
-    { nom: 'Mes Candidatures', lien: '/dossiers' }
+  isMenuOpen: boolean = false;
+  
+  // Exemple de données pour la recherche
+  services = [
+    { nom: 'Mes Dossiers', lien: '/dossiers' },
+    { nom: 'Annuaire', lien: '/annuaire' },
+    { nom: 'Campus', lien: '/campus' },
+    { nom: 'Profil', lien: '/profil' }
   ];
-
   resultatsFiltres: any[] = [];
 
-  constructor(private router: Router) {
-    this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd)
-    ).subscribe((event: any) => {
-      this.showNavbar = event.urlAfterRedirects !== '/' && event.urlAfterRedirects !== '';
-    });
+  private router = inject(Router);
+
+  // Gestion du menu mobile
+  toggleMenu() {
+    this.isMenuOpen = !this.isMenuOpen;
   }
 
-  // Fonction de recherche en temps réel
+  // Logique de recherche
   chercher() {
-    if (this.rechercheGlobale.length > 1) {
-      this.resultatsFiltres = this.suggestions.filter(s => 
-        s.nom.toLowerCase().includes(this.rechercheGlobale.toLowerCase())
-      );
-    } else {
+    if (!this.rechercheGlobale.trim()) {
       this.resultatsFiltres = [];
+      return;
     }
+    this.resultatsFiltres = this.services.filter(s => 
+      s.nom.toLowerCase().includes(this.rechercheGlobale.toLowerCase())
+    );
   }
 
+  // Navigation depuis la recherche
   allerA(lien: string) {
     this.router.navigate([lien]);
-    this.rechercheGlobale = ''; // Réinitialise la recherche
+    this.rechercheGlobale = '';
     this.resultatsFiltres = [];
+    this.isMenuOpen = false;
   }
 
-  toggleMenu() { this.isMenuOpen = !this.isMenuOpen; }
-  logout() { this.router.navigate(['/']); }
+  // Fonction de déconnexion
+  logout() {
+    localStorage.removeItem('userToken');
+    localStorage.removeItem('userType');
+    // On force le rechargement pour réinitialiser l'état complet
+    window.location.href = '/login'; 
+  }
 }

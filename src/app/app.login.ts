@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -11,6 +11,9 @@ import { Router } from '@angular/router';
   styleUrls: ['./app.login.css']
 })
 export class LoginComponent {
+  // On précise que l'événement envoie maintenant une chaîne ('prive' ou 'public')
+  @Output() loginSuccess = new EventEmitter<'prive' | 'public'>(); 
+
   authForm: FormGroup;
   isLoginMode = false;
   private fb = inject(FormBuilder);
@@ -38,24 +41,37 @@ export class LoginComponent {
     this.authForm.get('prenom')?.updateValueAndValidity();
   }
 
-  // --- NOUVELLE FONCTION ---
   onForgotPassword() {
     const emailValue = this.authForm.get('email')?.value;
     const emailControl = this.authForm.get('email');
-
     if (emailControl?.valid && emailValue) {
-      // Simulation d'envoi
       alert(`Succès ! Un lien de réinitialisation a été envoyé à : ${emailValue}`);
     } else {
-      // Si l'email est vide ou invalide
-      alert("Veuillez saisir une adresse email valide pour recevoir le lien de récupération.");
-      emailControl?.markAsTouched(); // Colore le champ en rouge si tu as du CSS pour les erreurs
+      alert("Veuillez saisir une adresse email valide.");
+      emailControl?.markAsTouched();
     }
   }
 
   onSubmit() {
     if (this.authForm.valid) {
-      this.router.navigate(['/campus']);
+      const email = this.authForm.get('email')?.value;
+      
+      // LOGIQUE DE DÉTECTION (Exemple simple) :
+      // On décide ici si l'élève va vers le privé ou le public
+      let typeEleve: 'prive' | 'public' = 'public';
+      
+      if (email.includes('prive')) {
+        typeEleve = 'prive';
+      }
+
+      console.log(`Connexion en tant qu'élève : ${typeEleve}`);
+      
+      // 1. On envoie le type au composant parent (App.ts)
+      this.loginSuccess.emit(typeEleve); 
+      
+      // 2. Redirection automatique vers la bonne page
+      const routeDestination = typeEleve === 'prive' ? '/dossierprive' : '/dossierpublique';
+      this.router.navigate([routeDestination]); 
     }
   }
 }
